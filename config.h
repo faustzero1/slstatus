@@ -64,17 +64,10 @@ static const char unknown_str[] = "n/a";
  * wifi_essid          WiFi ESSID                      interface name (wlan0)
  */
 static const struct arg args[] = {
-    /* function       format                  argument */
-    { cpu_perc,       "[CPU: %s%%]",           NULL       },
-    { ram_perc,       " | RAM: %s%%",          NULL       },
-    { wifi_essid,     " | WiFi: %s",                  "wlan0"    },
-    { wifi_perc,      " | [W: %s%%]",         "wlan0"    },
-
-    { netspeed_tx, " | Up: %s MB/s", "wlan0" },
-    { netspeed_rx, " | Dn: %s MB/s", "wlan0" },
-
-    { battery_perc,   " | Bat: %s%%",          "BAT0"     },
-    { battery_state,  " (%s)",                 "BAT0"     },
-
-    { datetime,       " | %s",                 "%Y-%m-%d %H:%M:%S" },
+	{ cpu_perc,     "CPU %s%%  ", NULL   },
+	{ ram_perc,     "RAM %s%%  ", NULL   },
+	{ wifi_perc, "W %s%%  ", "wlan0" },
+	{ battery_perc, "BAT %s%%  ", "BAT0" },
+	{ battery_state, "(%s) ", "BAT0" },
+	{ datetime,     "%s",         "%Y-%m-%d %H:%M:%S" },
 };
