@@ -28,8 +28,9 @@
 		if (oldrxbytes == 0)
 			return NULL;
 
-		return fmt_human((rxbytes - oldrxbytes) * 1000 / interval,
-		                 1024);
+		return bprintf("%.2f",
+               			(double)(rxbytes - oldrxbytes) * 1000.0 /
+               			interval / 1000000.0);
 	}
 
 	const char *
@@ -49,8 +50,9 @@
 		if (oldtxbytes == 0)
 			return NULL;
 
-		return fmt_human((txbytes - oldtxbytes) * 1000 / interval,
-		                 1024);
+		return bprintf("%.2f",
+               			(double)(txbytes - oldtxbytes) * 1000.0 /
+               			interval / 1000000.0);
 	}
 #elif defined(__OpenBSD__) | defined(__FreeBSD__)
 	#include <ifaddrs.h>
