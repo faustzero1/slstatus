@@ -66,7 +66,7 @@ static const char unknown_str[] = "n/a";
 static const struct arg args[] = {
 	{ cpu_perc,     "CPU %s%%  ", NULL   },
 	{ ram_perc,     "RAM %s%%  ", NULL   },
-	{ wifi_perc, "W %s%%  ", "wlan0" },
+	{ run_command, "W %s%%  ", "iw dev wlan0 link | awk '/signal/{f=1;p=2*($2+100);print (p>100?100:(p<0?0:p))}END{if(!f)print \"--\"}'" },
 	{ battery_perc, "BAT %s%%  ", "BAT0" },
 	{ battery_state, "(%s) ", "BAT0" },
 	{ datetime,     "%s",         "%Y-%m-%d %H:%M:%S" },
